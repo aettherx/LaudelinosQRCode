@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laudelino's Sabores — Cardápio, Redes e Wi-Fi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0A0A0A',
+              card: '#151515',
+              red: '#D02A1A',
+              redDark: '#B32012',
+              cream: '#E8C9A5',
+              creamLight: '#F3E2CC',
+              creamHover: '#F0D5B6',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0A0A0A;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(208, 42, 26, 0.16), transparent 56%),
+        radial-gradient(circle at 85% 92%, rgba(232, 201, 165, 0.05), transparent 45%);
+      min-height: 100vh;
+    }
+    .card-press {
+      transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .card-press:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body class="bg-[#0A0A0A] text-[#F3E2CC] antialiased selection:bg-[#D02A1A]/35 selection:text-white">
+  <main class="mx-auto flex min-h-screen min-h-[100dvh] w-full max-w-md flex-col px-5 py-8 sm:py-10">
+    <div class="mt-auto">
+      <!-- Cabeçalho -->
+      <header class="flex flex-col items-center text-center">
+        <div class="relative mb-3 flex w-full items-center justify-center py-1">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-3 top-1/2 h-24 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,201,165,0.16)_0%,rgba(208,42,26,0.18)_45%,transparent_75%)] blur-2xl"
+          ></div>
+          <img
+            id="brand-logo"
+            src="./logo-laudelinos.png"
+            alt="Laudelino's Sabores"
+            width="1834"
+            height="434"
+            class="relative w-80 max-w-[90%] h-auto drop-shadow-[0_2px_18px_rgba(208,42,26,0.28)]"
+          />
+        </div>
+
+        <p id="brand-tagline" class="mt-1 text-sm font-medium text-[#E8C9A5]/90">Pizzas artesanais • Salão &amp; Delivery</p>
+        <p id="brand-hours" class="mx-auto mt-5 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#151515] px-4 py-1.5 text-center text-xs font-medium text-[#F3E2CC] ring-1 ring-[rgba(232,201,165,0.16)]">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+          <span>Sex a Seg • 19h30 às 23h</span>
+        </p>
+      </header>
+
+      <!-- Botões principais -->
+      <section class="mt-5 space-y-3" aria-label="Links principais">
+        <!-- Cardápio -->
+        <a
+          id="btn-menu"
+          href="./cardapio.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card-press group flex w-full items-center justify-between rounded-2xl bg-[#151515] px-5 py-3.5 text-left ring-1 ring-[rgba(232,201,165,0.16)] hover:bg-[#1d1d1d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D02A1A]"
+        >
+          <span class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D02A1A]/15 text-[#D02A1A]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="M8 7h8" />
+                <path d="M8 11h6" />
+              </svg>
+            </span>
+            <span>
+              <span class="block text-sm font-semibold text-white">Ver Cardápio Digital</span>
+              <span class="mt-0.5 block text-xs text-[#E8C9A5]/80">Pizzas, porções, salgados e bebidas</span>
+            </span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-[#E8C9A5]/60 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <button
+          id="btn-whatsapp"
+          type="button"
+          class="card-press group flex w-full items-center justify-between rounded-2xl bg-[#151515] px-5 py-3.5 text-left ring-1 ring-[rgba(232,201,165,0.16)] hover:bg-[#1d1d1d] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        >
+          <span class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </span>
+            <span>
+              <span class="block text-sm font-semibold text-white">Pedir pelo WhatsApp</span>
+              <span class="mt-0.5 block text-xs text-[#E8C9A5]/80">Atendimento rápido e delivery</span>
+            </span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-[#E8C9A5]/60 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- Instagram -->
+        <button
+          id="btn-instagram"
+          type="button"
+          class="card-press group flex w-full items-center justify-between rounded-2xl bg-[#151515] px-5 py-3.5 text-left ring-1 ring-[rgba(232,201,165,0.16)] hover:bg-[#1d1d1d] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+        >
+          <span class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </span>
+            <span>
+              <span class="block text-sm font-semibold text-white">Seguir no Instagram</span>
+              <span id="instagram-sub" class="mt-0.5 block text-xs text-[#E8C9A5]/80">Promoções e novidades</span>
+            </span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-[#E8C9A5]/60 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- Avaliação no Google -->
+        <button
+          id="btn-google"
+          type="button"
+          class="card-press group flex w-full items-center justify-between rounded-2xl bg-[#151515] px-5 py-3.5 text-left ring-1 ring-[rgba(232,201,165,0.16)] hover:bg-[#1d1d1d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C9A5]"
+        >
+          <span class="flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8C9A5]/15 text-[#E8C9A5]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </span>
+            <span>
+              <span class="block text-sm font-semibold text-white">Avaliar no Google</span>
+              <span class="mt-0.5 block text-xs text-[#E8C9A5]/80">Conte o que achou da nossa pizza</span>
+            </span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-[#E8C9A5]/60 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Card do Wi-Fi -->
+      <section class="mt-6 rounded-2xl bg-[#151515] p-5 ring-1 ring-[rgba(232,201,165,0.16)] shadow-inner" aria-label="Wi-Fi da Pizzaria">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8C9A5]/15 text-[#E8C9A5]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" x2="12.01" y1="20" y2="20" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm font-bold text-white">Wi-Fi para Clientes</h2>
+            <p class="text-xs text-[#E8C9A5]/80">Copie a senha e cole nas configurações</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-center rounded-xl bg-[#0A0A0A]/80 px-4 py-4 text-center ring-1 ring-[rgba(232,201,165,0.12)]">
+          <p id="wifi-status-display" class="text-sm font-semibold tracking-wide text-[#F3E2CC]">Em Breve...</p>
+        </div>
+
+        <button
+          id="btn-copy-wifi"
+          type="button"
+          class="card-press mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8C9A5] px-4 py-3 text-sm font-bold text-[#0A0A0A] shadow-md shadow-black/30 hover:bg-[#F0D5B6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E2CC]"
+        >
+          <svg id="icon-copy" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+          <svg id="icon-check" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span id="copy-btn-label">Copiar senha do Wi-Fi</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="mt-8 mb-auto flex flex-col items-center text-center text-xs text-[#E8C9A5]/65">
+      <p id="footer-copy">Laudelino's Sabores • Bom apetite!</p>
+    </footer>
+  </main>
+
+  <!-- Toast de feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full bg-[#151515] px-4 py-2.5 text-xs font-semibold text-[#F3E2CC] opacity-0 shadow-xl ring-1 ring-[rgba(232,201,165,0.22)] transition-all duration-200"
+  >
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Senha copiada!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DA PIZZARIA — Edite os valores abaixo para atualizar a página
+    // =========================================================================
+    const CONFIG = {
+      // Identidade e horário
+      name: "Laudelino's Sabores",
+      tagline: 'Pizzas artesanais • Salão & Delivery',
+      hours: 'Sex a Seg • 19h30 às 23h',
+
+      // Cardápio digital (caminho relativo local ou URL completa)
+      menuUrl: './cardapio.pdf',
+
+      // WhatsApp (somente dígitos com DDI + DDD + número e mensagem inicial)
+      whatsappNumber: '5532984648951',
+      whatsappMessage: 'Olá! Gostaria de fazer um pedido.',
+
+      // Instagram
+      instagramUrl: 'https://www.instagram.com/laudelinossabores/',
+      instagramSubtitle: 'Promoções e novidades',
+
+      // Avaliação no Google
+      googleReviewUrl:
+        'https://www.google.com/maps/place/Laudelino%C2%B4s+Sabores/@-22.1482044,-44.0939692,17z/data=!4m18!1m9!3m8!1s0x9edd0a8a012b33:0x58713052c5c34a84!2sLaudelino%C2%B4s+Sabores!8m2!3d-22.1482044!4d-44.0913943!9m1!1b1!16s%2Fg%2F11z0lp19wh!3m7!1s0x9edd0a8a012b33:0x58713052c5c34a84!8m2!3d-22.1482044!4d-44.0913943!9m1!1b1!16s%2Fg%2F11z0lp19wh?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D',
+
+      // Wi-Fi (EM BREVE: preencha wifiSsid e wifiPassword abaixo quando definir a rede definitiva)
+      wifiSsid: '',
+      wifiPassword: '',
+    };
+
+    let passwordVisible = true;
+    let toastTimer = null;
+    let copyResetTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '';
+      if (/^(https?:\/\/|\.\.?\/|\/)/i.test(trimmed) || /\.pdf($|[?#])/i.test(trimmed)) {
+        return trimmed;
+      }
+      return `https://${trimmed}`;
+    }
+
+    function renderUI() {
+      document.title = `${CONFIG.name} — Cardápio, Redes e Wi-Fi`;
+      const brandLogo = document.getElementById('brand-logo');
+      if (brandLogo) brandLogo.alt = CONFIG.name;
+      const taglineEl = document.getElementById('brand-tagline');
+      if (taglineEl) taglineEl.textContent = CONFIG.tagline;
+      const hoursSpan = document.querySelector('#brand-hours span:last-child');
+      if (hoursSpan) hoursSpan.textContent = CONFIG.hours;
+      const footerEl = document.getElementById('footer-copy');
+      if (footerEl) footerEl.textContent = `${CONFIG.name} • Bom apetite!`;
+
+      const menuLink = document.getElementById('btn-menu');
+      const normalizedMenuUrl = normalizeUrl(CONFIG.menuUrl);
+      if (menuLink && normalizedMenuUrl) {
+        menuLink.setAttribute('href', normalizedMenuUrl);
+      }
+
+      const instagramSub = document.getElementById('instagram-sub');
+      if (instagramSub) instagramSub.textContent = CONFIG.instagramSubtitle;
+
+      const ssidEl = document.getElementById('wifi-ssid-display');
+      if (ssidEl) ssidEl.textContent = CONFIG.wifiSsid || 'Em Breve';
+
+      const passEl = document.getElementById('wifi-pass-display');
+      if (passEl) {
+        if (passwordVisible) {
+          passEl.textContent = CONFIG.wifiPassword || 'Em Breve';
+        } else {
+          passEl.textContent = CONFIG.wifiPassword ? '•'.repeat(Math.min(CONFIG.wifiPassword.length, 14)) : 'Em Breve';
+        }
+      }
+
+      const eyeOpen = document.getElementById('icon-eye-open');
+      const eyeClosed = document.getElementById('icon-eye-closed');
+      if (eyeOpen) eyeOpen.classList.toggle('hidden', !passwordVisible);
+      if (eyeClosed) eyeClosed.classList.toggle('hidden', passwordVisible);
+    }
+
+    function openExternalLink(url, label) {
+      const normalized = normalizeUrl(url);
+      if (!normalized) {
+        showToast(`Link de ${label} indisponível no momento.`);
+        return;
+      }
+      window.open(normalized, '_blank', 'noopener,noreferrer');
+    }
+
+    function openWhatsApp() {
+      const digits = (CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      if (!digits) {
+        showToast('Número do WhatsApp indisponível no momento.');
+        return;
+      }
+      const text = encodeURIComponent(CONFIG.whatsappMessage || '');
+      window.open(`https://wa.me/${digits}?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '0';
+      textarea.style.opacity = '0';
+      textarea.style.fontSize = '16px';
+      document.body.appendChild(textarea);
+      textarea.focus({ preventScroll: true });
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+      return copied;
+    }
+
+    async function handleCopyWifi() {
+      const password = CONFIG.wifiPassword || '';
+      if (!password) {
+        showToast('Wi-Fi disponível em breve!');
+        return;
+      }
+
+      let success = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(password);
+          success = true;
+        } catch (_) {
+          success = copyTextFallback(password);
+        }
+      } else {
+        success = copyTextFallback(password);
+      }
+
+      if (success) {
+        const btn = document.getElementById('btn-copy-wifi');
+        const label = document.getElementById('copy-btn-label');
+        const iconCopy = document.getElementById('icon-copy');
+        const iconCheck = document.getElementById('icon-check');
+
+        btn.classList.remove('bg-[#E8C9A5]', 'hover:bg-[#F0D5B6]');
+        btn.classList.add('bg-emerald-500', 'hover:bg-emerald-400');
+        label.textContent = 'Senha copiada!';
+        iconCopy.classList.add('hidden');
+        iconCheck.classList.remove('hidden');
+        showToast(`Senha da rede "${CONFIG.wifiSsid}" copiada!`);
+
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+          btn.classList.add('bg-[#E8C9A5]', 'hover:bg-[#F0D5B6]');
+          label.textContent = 'Copiar senha do Wi-Fi';
+          iconCopy.classList.remove('hidden');
+          iconCheck.classList.add('hidden');
+        }, 2500);
+      } else {
+        showToast('Não foi possível copiar automaticamente. Copie a senha exibida acima.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderUI();
+
+      document.getElementById('btn-menu').addEventListener('click', (event) => {
+        if (!normalizeUrl(CONFIG.menuUrl)) {
+          event.preventDefault();
+          showToast('Cardápio indisponível no momento.');
+        }
+      });
+      document.getElementById('btn-whatsapp').addEventListener('click', openWhatsApp);
+      document.getElementById('btn-instagram').addEventListener('click', () => {
+        openExternalLink(CONFIG.instagramUrl, 'Instagram');
+      });
+      document.getElementById('btn-google').addEventListener('click', () => {
+        openExternalLink(CONFIG.googleReviewUrl, 'Avaliação no Google');
+      });
+
+      document.getElementById('btn-copy-wifi').addEventListener('click', handleCopyWifi);
+      const togglePassBtn = document.getElementById('btn-toggle-pass');
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener('click', () => {
+          passwordVisible = !passwordVisible;
+          renderUI();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
