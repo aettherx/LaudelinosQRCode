@@ -48,11 +48,11 @@
   </style>
 </head>
 <body class="bg-[#0A0A0A] text-[#F3E2CC] antialiased selection:bg-[#D02A1A]/35 selection:text-white">
-  <main class="mx-auto flex min-h-screen min-h-[100dvh] w-full max-w-md flex-col px-5 py-8 sm:py-10">
+  <main class="mx-auto flex min-h-screen min-h-[100dvh] w-full max-w-md flex-col px-5 py-6 sm:py-8">
     <div class="mt-auto">
       <!-- Cabeçalho -->
       <header class="flex flex-col items-center text-center">
-        <div class="relative mb-3 flex w-full items-center justify-center py-1">
+        <div class="relative flex w-full items-center justify-center">
           <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-3 top-1/2 h-24 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,201,165,0.16)_0%,rgba(208,42,26,0.18)_45%,transparent_75%)] blur-2xl"
@@ -67,15 +67,14 @@
           />
         </div>
 
-        <p id="brand-tagline" class="mt-1 text-sm font-medium text-[#E8C9A5]/90">Pizzas artesanais • Salão &amp; Delivery</p>
-        <p id="brand-hours" class="mx-auto mt-5 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#151515] px-4 py-1.5 text-center text-xs font-medium text-[#F3E2CC] ring-1 ring-[rgba(232,201,165,0.16)]">
+        <p id="brand-hours" class="mx-auto mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#151515] px-4 py-1.5 text-center text-xs font-medium text-[#F3E2CC] ring-1 ring-[rgba(232,201,165,0.16)]">
           <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
           <span>Sex a Seg • 19h30 às 23h</span>
         </p>
       </header>
 
       <!-- Botões principais -->
-      <section class="mt-5 space-y-3" aria-label="Links principais">
+      <section class="mt-6 space-y-3" aria-label="Links principais">
         <!-- Cardápio -->
         <a
           id="btn-menu"
@@ -188,8 +187,34 @@
           </div>
         </div>
 
-        <div class="mt-4 flex items-center justify-center rounded-xl bg-[#0A0A0A]/80 px-4 py-4 text-center ring-1 ring-[rgba(232,201,165,0.12)]">
-          <p id="wifi-status-display" class="text-sm font-semibold tracking-wide text-[#F3E2CC]">Em Breve...</p>
+        <div class="mt-4 grid grid-cols-1 gap-2.5 rounded-xl bg-[#0A0A0A]/80 p-3.5 ring-1 ring-[rgba(232,201,165,0.12)] sm:grid-cols-2">
+          <div>
+            <span class="block text-[11px] font-medium uppercase tracking-wider text-[#E8C9A5]/70">Rede (SSID)</span>
+            <p id="wifi-ssid-display" class="mt-0.5 truncate text-sm font-semibold text-white">Laudelinos Sabores</p>
+          </div>
+          <div>
+            <span class="block text-[11px] font-medium uppercase tracking-wider text-[#E8C9A5]/70">Senha</span>
+            <div class="mt-0.5 flex items-center justify-between gap-2">
+              <p id="wifi-pass-display" class="truncate font-mono text-sm font-semibold text-[#F3E2CC]">••••••••••••••</p>
+              <button
+                id="btn-toggle-pass"
+                type="button"
+                aria-label="Mostrar ou ocultar senha do Wi-Fi"
+                class="rounded-md p-1 text-[#E8C9A5]/75 hover:bg-white/5 hover:text-[#F3E2CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C9A5]"
+              >
+                <svg id="icon-eye-open" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="icon-eye-closed" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" x2="22" y1="2" y2="22" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <button
@@ -210,7 +235,7 @@
     </div>
 
     <!-- Rodapé -->
-    <footer class="mt-8 mb-auto flex flex-col items-center text-center text-xs text-[#E8C9A5]/65">
+    <footer class="mt-6 mb-auto flex flex-col items-center text-center text-xs text-[#E8C9A5]/65">
       <p id="footer-copy">Laudelino's Sabores • Bom apetite!</p>
     </footer>
   </main>
@@ -233,7 +258,6 @@
     const CONFIG = {
       // Identidade e horário
       name: "Laudelino's Sabores",
-      tagline: 'Pizzas artesanais • Salão & Delivery',
       hours: 'Sex a Seg • 19h30 às 23h',
 
       // Cardápio digital (caminho relativo local ou URL completa)
@@ -251,12 +275,12 @@
       googleReviewUrl:
         'https://www.google.com/maps/place/Laudelino%C2%B4s+Sabores/@-22.1482044,-44.0939692,17z/data=!4m18!1m9!3m8!1s0x9edd0a8a012b33:0x58713052c5c34a84!2sLaudelino%C2%B4s+Sabores!8m2!3d-22.1482044!4d-44.0913943!9m1!1b1!16s%2Fg%2F11z0lp19wh!3m7!1s0x9edd0a8a012b33:0x58713052c5c34a84!8m2!3d-22.1482044!4d-44.0913943!9m1!1b1!16s%2Fg%2F11z0lp19wh?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D',
 
-      // Wi-Fi (EM BREVE: preencha wifiSsid e wifiPassword abaixo quando definir a rede definitiva)
-      wifiSsid: '',
-      wifiPassword: '',
+      // Wi-Fi
+      wifiSsid: 'Laudelinos Sabores',
+      wifiPassword: 'laudelinos2023',
     };
 
-    let passwordVisible = true;
+    let passwordVisible = false;
     let toastTimer = null;
     let copyResetTimer = null;
 
@@ -287,8 +311,6 @@
       document.title = `${CONFIG.name} — Cardápio, Redes e Wi-Fi`;
       const brandLogo = document.getElementById('brand-logo');
       if (brandLogo) brandLogo.alt = CONFIG.name;
-      const taglineEl = document.getElementById('brand-tagline');
-      if (taglineEl) taglineEl.textContent = CONFIG.tagline;
       const hoursSpan = document.querySelector('#brand-hours span:last-child');
       if (hoursSpan) hoursSpan.textContent = CONFIG.hours;
       const footerEl = document.getElementById('footer-copy');
