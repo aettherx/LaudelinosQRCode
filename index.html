@@ -45,6 +45,45 @@
     .card-press:active {
       transform: scale(0.985);
     }
+    .status-dot {
+      position: relative;
+      display: inline-block;
+      border-radius: 9999px;
+    }
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .status-dot.aberto {
+      background-color: #34d399;
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.45);
+    }
+    .status-dot.aberto::after {
+      background-color: rgba(52, 211, 153, 0.7);
+      animation: status-radar 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .status-dot.fechado {
+      background-color: #D02A1A;
+      box-shadow: 0 0 6px rgba(208, 42, 26, 0.5);
+    }
+    .status-dot.fechado::after {
+      background-color: rgba(208, 42, 26, 0.75);
+      animation: status-radar 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes status-radar {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      75%, 100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#0A0A0A] text-[#F3E2CC] antialiased selection:bg-[#D02A1A]/35 selection:text-white">
@@ -68,7 +107,7 @@
         </div>
 
         <p id="brand-hours" class="mx-auto mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#151515] px-4 py-1.5 text-center text-xs font-medium text-[#F3E2CC] ring-1 ring-[rgba(232,201,165,0.16)]">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+          <span id="status-dot" class="status-dot h-1.5 w-1.5 shrink-0 rounded-full" role="img" aria-label="Status de funcionamento"></span>
           <span>Sex a Seg • 19h30 às 23h</span>
         </p>
       </header>
@@ -253,6 +292,11 @@
 
   <script>
     // =========================================================================
+    // DATAS FECHADAS (EXCEÇÕES) — Adicione datas para forçar status fechado o dia todo
+    // =========================================================================
+    const datasFechadas = []; // Formato 'YYYY-MM-DD', ex: '2026-12-25'
+
+    // =========================================================================
     // CONFIGURAÇÃO DA PIZZARIA — Edite os valores abaixo para atualizar a página
     // =========================================================================
     const CONFIG = {
@@ -430,8 +474,53 @@
       }
     }
 
+    const DIAS_ABERTOS = new Set(['Fri', 'Sat', 'Sun', 'Mon']);
+    const formatadorBrasilia = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+
+    function atualizarStatusFuncionamento() {
+      const statusDot = document.getElementById('status-dot');
+      if (!statusDot) return;
+
+      const partes = {};
+      for (const parte of formatadorBrasilia.formatToParts(new Date())) {
+        partes[parte.type] = parte.value;
+      }
+
+      const dataAtual = `${partes.year}-${partes.month.padStart(2, '0')}-${partes.day.padStart(2, '0')}`;
+      const hora = Number(partes.hour) % 24;
+      const minuto = Number(partes.minute);
+      const minutosTotais = hora * 60 + minuto;
+
+      const dataBloqueada = datasFechadas.some((data) => String(data).trim() === dataAtual);
+      const diaDeFuncionamento = DIAS_ABERTOS.has(partes.weekday);
+      const dentroDoHorario = minutosTotais >= 19 * 60 + 30 && minutosTotais < 23 * 60;
+      const estaAberto = !dataBloqueada && diaDeFuncionamento && dentroDoHorario;
+
+      statusDot.classList.toggle('aberto', estaAberto);
+      statusDot.classList.toggle('fechado', !estaAberto);
+      const textoStatus = estaAberto ? 'Aberto agora' : 'Fechado no momento';
+      statusDot.setAttribute('aria-label', textoStatus);
+      statusDot.setAttribute('title', textoStatus);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderUI();
+      atualizarStatusFuncionamento();
+      setInterval(atualizarStatusFuncionamento, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          atualizarStatusFuncionamento();
+        }
+      });
 
       document.getElementById('btn-menu').addEventListener('click', (event) => {
         if (!normalizeUrl(CONFIG.menuUrl)) {
