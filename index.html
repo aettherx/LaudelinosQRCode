@@ -200,7 +200,7 @@
             </span>
             <span>
               <span class="block text-sm font-semibold text-white">Avaliar no Google</span>
-              <span class="mt-0.5 block text-xs text-[#E8C9A5]/80">Conte o que achou da nossa pizza</span>
+              <span class="mt-0.5 block text-xs text-[#E8C9A5]/80">Fale sobre sua experiência</span>
             </span>
           </span>
           <svg class="h-4 w-4 shrink-0 text-[#E8C9A5]/60 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -287,7 +287,7 @@
     class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full bg-[#151515] px-4 py-2.5 text-xs font-semibold text-[#F3E2CC] opacity-0 shadow-xl ring-1 ring-[rgba(232,201,165,0.22)] transition-all duration-200"
   >
     <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-message">Senha copiada!</span>
+    <span id="toast-message">Senha Copiada!</span>
   </div>
 
   <script>
@@ -459,7 +459,8 @@
         label.textContent = 'Senha copiada!';
         iconCopy.classList.add('hidden');
         iconCheck.classList.remove('hidden');
-        showToast(`Senha da rede "${CONFIG.wifiSsid}" copiada!`);
+        // Balão flutuante ao copiar a senha (desativado)
+        // showToast('Senha Copiada!');
 
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => {
